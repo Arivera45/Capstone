@@ -112,7 +112,9 @@ def tidy(t):
     t["epss_first_seen"] = fs.dt.date.astype(str)
     order = ["cve", "epss_first_seen", "cve_id_year", "likely_new_cve", "full_30_day_window"]
     for a in AGES:
-        order += [f"epss_day{a}", f"epss_pct_day{a}", f"epss_version_day{a}", f"epss_age_day{a}"]
+        order += [f"epss_day{a}", f"epss_pct_day{a}", f"epss_version_day{a}"]
+        if a != 0:   # Day 0 is always taken on epss_first_seen, so its age is always 0 and not kept
+            order.append(f"epss_age_day{a}")
     return t[order]
 
 # Build the Day 0 / Day 7 / Day 30 table from the saved monthly files
