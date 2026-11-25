@@ -1,13 +1,11 @@
 import pandas as pd
-
+from config import PROCESSED_DIR, KEV_DIR
 # Load NVD dataset
-nvd = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_filtered.csv"
-)
+nvd = pd.read_csv(PROCESSED_DIR / "nvd_filtered.csv")
 
 # Load KEV dataset
 kev = pd.read_csv(
-    r"D:\ForCVEdataset\data\raw\KEV\known_exploited_vulnerabilities.csv"
+    KEV_DIR / "known_exploited_vulnerabilities.csv"
 )
 
 # Date conversions
@@ -58,7 +56,7 @@ print("\nWithin 90 Days:")
 print(merged["kev_within_90_days"].sum())
 
 merged.to_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_with_kev.csv",
+    PROCESSED_DIR / "nvd_with_kev.csv",
     index=False
 )
 

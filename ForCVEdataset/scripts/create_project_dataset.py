@@ -1,12 +1,13 @@
 import pandas as pd
-
+from config import PROCESSED_DIR
 # ==========================================
 # Load Dataset
 # ==========================================
 
 df = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\final_dataset_v4.csv"
+    PROCESSED_DIR / "final_dataset_v4.csv"
 )
+
 
 print("Original Shape:", df.shape)
 
@@ -85,9 +86,7 @@ print(
 # Save
 # ==========================================
 
-output_file = (
-    r"D:\ForCVEdataset\data\processed\project_dataset.csv"
-)
+output_file = PROCESSED_DIR / "project_dataset.csv"
 
 df.to_csv(
     output_file,

@@ -1,18 +1,14 @@
 import pandas as pd
-
+from config import PROCESSED_DIR
 # Complete NVD features
-nvd = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_complete_features.csv"
-)
+nvd = pd.read_csv(PROCESSED_DIR / "nvd_complete_features.csv")
 
 # KEV labels
-kev = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_with_kev.csv"
-)
+kev = pd.read_csv(PROCESSED_DIR / "nvd_with_kev.csv")
 
 # EPSS columns
 epss = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\master_dataset.csv"
+    PROCESSED_DIR / "master_dataset.csv"
 )
 
 # --------------------------
@@ -55,10 +51,7 @@ nvd = nvd.merge(
 print("Rows:", len(nvd))
 print("Columns:", len(nvd.columns))
 
-output_file = (
-    r"D:\ForCVEdataset\data\processed"
-    r"\final_dataset.csv"
-)
+output_file = PROCESSED_DIR / "final_dataset.csv"
 
 nvd.to_csv(output_file, index=False)
 

@@ -1,7 +1,9 @@
-import pandas as pd
+from pathlib import Path
+from config import PROCESSED_DIR
+import pandas as pd 
 
 df = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_all_features.csv"
+    PROCESSED_DIR / "nvd_all_features.csv"
 )
 
 df["published"] = pd.to_datetime(df["published"])
@@ -14,7 +16,7 @@ print("Original rows:", len(df))
 print("Filtered rows:", len(filtered))
 
 filtered.to_csv(
-    r"D:\ForCVEdataset\data\processed\nvd_filtered.csv",
+    PROCESSED_DIR / "nvd_filtered.csv",
     index=False
 )
 

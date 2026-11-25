@@ -1,9 +1,9 @@
 import json
-import pandas as pd
 from pathlib import Path
-
+import pandas as pd
+from config import PROCESSED_DIR , NVD_DIR
 # Folder containing the NVD JSON files
-nvd_folder = Path(r"D:\ForCVEdataset\data\raw\NVD")
+nvd_folder = NVD_DIR
 
 rows = []
 
@@ -53,7 +53,7 @@ print(df.head())
 
 print("\nTotal Rows:", len(df))
 
-output_file = r"D:\ForCVEdataset\data\processed\nvd_all_features.csv"
+output_file = PROCESSED_DIR / "nvd_all_features.csv"
 
 df.to_csv(output_file, index=False)
 

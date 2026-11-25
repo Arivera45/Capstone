@@ -1,16 +1,13 @@
 import pandas as pd
-
+from config import PROCESSED_DIR
 # -----------------------------------
 # Load datasets
 # -----------------------------------
 
-final_df = pd.read_csv(
-    r"D:\ForCVEdataset\data\processed\final_dataset_v2.csv"
-)
+final_df = pd.read_csv(PROCESSED_DIR / "final_dataset_v2.csv")
 
-eda_df = pd.read_parquet(
-    r"D:\ForCVEdataset\data\processed\EDAFile.parquet"
-)
+eda_df = pd.read_parquet(PROCESSED_DIR / "EDAFile.parquet")
+
 
 # -----------------------------------
 # Remove broken vendor/product cols
@@ -106,9 +103,7 @@ print(
 # Save
 # -----------------------------------
 
-output_file = (
-    r"D:\ForCVEdataset\data\processed\final_dataset_v4.csv"
-)
+output_file = PROCESSED_DIR / "final_dataset_v4.csv"
 
 merged.to_csv(
     output_file,

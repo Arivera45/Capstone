@@ -1,8 +1,8 @@
 import gzip
-import pandas as pd
 from pathlib import Path
 from datetime import timedelta
-
+import pandas as pd
+from config import PROCESSED_DIR
 # --------------------------
 # Load datasets
 # --------------------------
