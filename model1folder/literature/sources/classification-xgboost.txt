@@ -1,0 +1,10 @@
+Project note for retrieval. This file describes the classification setup in model2_classification.ipynb. It is an original project note.
+
+# What is classified
+The classifier scores whether a CVE is exploited. The label is the column is_exploited. That score is separate from the chances of a listing within 7, 30, and 90 days. Those chances come from the timing model. The risk word on the page is this classifier's probability, not the 30-day chance.
+
+# Which classifier supplies the risk word
+Three classifiers share one feature table and one random split: 80 percent training and 20 percent testing, stratified so both sets keep the same share of exploited cases. Logistic regression is the baseline. Random forest is the comparison. XGBoost is the classifier whose probability is saved and shown. High means that probability is 70 percent or more. Moderate means it is from 30 percent up to 70 percent. Low means it is under 30 percent. The notebook stores the middle band as MEDIUM. The page prints Moderate. Retrieved notes do not change the probability.
+
+# What the classifier is allowed to see
+The features are the structured fields on the CVE: weakness and severity categories, attack vector and the related CVSS parts, reference count, description length, and the first-day EPSS fields. The CVE id, publication date, description text, vendor, product, and the kev_within flag columns are not features. The label is_exploited is not a feature. A retrieved note can explain the risk word. It cannot replace the saved probability.
