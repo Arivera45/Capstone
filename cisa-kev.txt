@@ -1,0 +1,10 @@
+Project note for retrieval. This file is an original summary of how this project reads the CISA Known Exploited Vulnerabilities catalog. It is not a CISA publication.
+
+# What the catalog records
+The Known Exploited Vulnerabilities catalog is CISA's list of vulnerabilities that agencies are instructed to remediate. Each entry has a CVE id, a vendor and product, and dateAdded, the day CISA added that CVE. This project builds labels from dateAdded and the CVE's publication date. The number of days between those two dates is the waiting time. The flag columns kev_within_7_days, kev_within_30_days, kev_within_90_days, and is_exploited are not the labels and are not model features.
+
+# The decision day sees only the past
+The forecast is made on the publication day, called the decision day. A listing counts toward the vendor's or product's history only when its dateAdded is before that decision day. Listings on the decision day or after it are the outcome, so they are hidden from the features. A CVE whose dateAdded falls before its own publication is already in the catalog at day 0 and is dropped from the model window. A CVE added on the publication day has a wait of zero days and can count as listed within 7 days.
+
+# A count is a list of earlier CVEs
+The feature "Vendor's KEV listings, past 2 years" is the number of that vendor's dateAdded values in the 730 days before the decision day. The same idea applies to the product over two years, and to how many CVEs that vendor or product published in the prior year. A larger count is associated with a higher share of 30-day listings in the development period. The count raises or lowers p30 through the fitted model. Naming the count is not the same as claiming that this CVE was added to the catalog. The explanation may quote the count and the SHAP points. The catalog decision for this CVE stays outside the packet.

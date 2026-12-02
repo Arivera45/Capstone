@@ -1,0 +1,10 @@
+Project note for retrieval. This file is an original summary that cites the CVSS v3.1 specification published by FIRST. It is not the specification.
+
+# The base score
+CVSS v3.1 summarizes a vulnerability with a base score from 0 to 10 and a severity label such as Low, Medium, High, or Critical. The base score is computed from the exploitability of the attack and the impact if the attack succeeds. In this project the first-day base score is the cvss_score known at publication, together with the exploitability subscore and the impact subscore. Those numbers describe the vulnerability as specified on day 0. They are not the probability that the CVE is later added to the KEV catalog.
+
+# The exploitability side of the vector
+Exploitability depends on how the vulnerability can be reached and how much the attacker must already have. Attack vector records whether the attack is network, adjacent, local, or physical. Attack complexity records whether the attack needs conditions beyond the attacker's control. Privileges required records whether the attacker needs none, low, or high privileges. User interaction records whether a person must take an action. A network attack that needs no privileges and no user interaction is easier to carry out than a local attack that needs an administrator. The hazard model can use these categories because they are known on the publication day.
+
+# Impact and scope
+Impact covers confidentiality, integrity, and availability: what the attacker can learn, change, or stop. Scope records whether the weakness stays inside the vulnerable component or can affect components beyond it. A changed scope means a successful attack is not limited to the component that contains the bug. An explanation can connect a phrase in the CVE description to one of these fields when the description says the same thing. CVSS remains a severity rating. The 30-day listing probability stays the number produced by the hazard model.
