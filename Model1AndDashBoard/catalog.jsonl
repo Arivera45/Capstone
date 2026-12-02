@@ -1,6 +1,0 @@
-{"doc_id": "jacobs2021-epss", "citation": "Jacobs et al., 2021. Exploit Prediction Scoring System (EPSS).", "path": "sources/jacobs2021-epss.txt"}
-{"doc_id": "cvss-v31", "citation": "FIRST. Common Vulnerability Scoring System v3.1 specification.", "path": "sources/cvss-v31.txt"}
-{"doc_id": "cisa-kev", "citation": "CISA. Known Exploited Vulnerabilities catalog.", "path": "sources/cisa-kev.txt"}
-{"doc_id": "lundberg2017-shap", "citation": "Lundberg and Lee, 2017. A unified approach to interpreting model predictions.", "path": "sources/lundberg2017-shap.txt"}
-{"doc_id": "discrete-time-hazard", "citation": "Project note. Discrete-time hazard models for a listing window.", "path": "sources/discrete-time-hazard.txt"}
-{"doc_id": "classification-xgboost", "citation": "Project note. XGBoost classification of exploited vulnerabilities.", "path": "sources/classification-xgboost.txt"}
