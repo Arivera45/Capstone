@@ -218,6 +218,72 @@ def _timing_frame(record, published):
     return frame
 
 
+PLAIN = {
+    "epss_day0": "the exploitation chance known on publication day",
+    "epss_log_day0": "that same first-day exploitation chance, on a compressed scale",
+    "epss_pct_day0": "where that first-day chance sat among other CVEs published the same day",
+    "epss_available_day0": "whether a first-day exploitation chance was available",
+    "cvss_score": "the severity score known on publication day",
+    "exploitability_score": "how easy an attack looked on publication day",
+    "impact_score": "how much damage a successful attack would do",
+    "severity_f": "the severity label",
+    "attack_vector_f": "how an attacker would reach it",
+    "attack_complexity_f": "how hard the attack is to pull off",
+    "privileges_required_f": "what access an attacker needs first",
+    "user_interaction_f": "whether a person has to click or open something",
+    "scope_f": "whether a successful attack can spread beyond the vulnerable part",
+    "cwe_f": "the kind of weakness",
+    "vendor_kev_2y": "how many of this vendor's vulnerabilities were listed in the previous two years",
+    "vendor_cves_1y": "how many vulnerabilities this vendor published in the previous year",
+    "product_kev_2y": "how many of this product's vulnerabilities were listed in the previous two years",
+    "product_cves_1y": "how many vulnerabilities this product had in the previous year",
+    "vendor_known": "whether the vendor was named",
+    "desc_words": "the length of the description",
+    "kw_remote_code_exec": "the description mentions remote code execution",
+    "kw_unauthenticated": "the description says no login is required",
+    "kw_command_injection": "the description mentions command injection",
+    "kw_auth_bypass": "the description mentions an authentication bypass",
+    "kw_privilege_escalation": "the description mentions privilege escalation",
+    "text_score": "the wording of the description",
+}
+
+
+def _drivers(frame, limit=5):
+    """What moved the early listing score. The page does not recompute the chances from these."""
+    ready = _bundle()
+    features = list(ready["features"])
+    cols = features + ["window"]
+    total = np.zeros(len(features))
+    for window in (0, 1):
+        scored = frame[features].copy()
+        scored["window"] = window
+        pieces = []
+        for model in ready["model"].models:
+            contrib = model.predict(scored[cols], pred_contrib=True)[0]
+            pieces.append(np.asarray(contrib[:len(features)], dtype=float))
+        total += np.mean(pieces, axis=0)
+    row = frame.iloc[0]
+    order = sorted(range(len(features)), key=lambda i: abs(total[i]), reverse=True)
+    drivers = []
+    for index in order:
+        if len(drivers) >= limit or abs(total[index]) < 1e-4:
+            break
+        raw = _shown(row[features[index]])
+        if features[index] == "cwe_f" and raw == "other":
+            continue
+        value = raw
+        if features[index].startswith("kw_") or features[index] in ("epss_available_day0", "vendor_known"):
+            value = "yes" if value == 1 else "no"
+        elif value == "missing":
+            value = "not recorded"
+        drivers.append({
+            "what": PLAIN.get(features[index], features[index]),
+            "value": value,
+            "effect": "raised the chance" if total[index] > 0 else "lowered the chance",
+        })
+    return drivers
+
+
 def _hazard(frame):
     ready = _bundle()
     features = ready["features"]
@@ -260,7 +326,9 @@ def score_record(record):
     """Score one publication-day record. Dates and labels are not features."""
     published = pd.Timestamp(record.get("published") or record.get("t0"))
     probability = _classify(record)
-    chances = _hazard(_timing_frame(record, published))
+    timing = _timing_frame(record, published)
+    chances = _hazard(timing)
+    drivers = _drivers(timing)
     vendor = record.get("vendor")
     product = record.get("product")
     epss_known = record.get("epss_available_day0") == 1
@@ -288,6 +356,7 @@ def score_record(record):
         "p90": chances["p90"],
         "probability": round(probability, 6),
         "risk": risk_word(probability),
+        "drivers": drivers,
     }
 
 
